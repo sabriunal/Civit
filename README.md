@@ -1,5 +1,7 @@
 # Civit
 
+<img src="site/icon.svg" width="128" align="right" alt="A tile in the manner of Iznik, with flowers on cobalt">
+
 Color themes for applications made with Qt 6 and Kirigami: Breeze and 28 themes known from editors,
 such as Dracula, Nord, Catppuccin and Solarized. They color the whole window. The name comes from
 *Çivit*, Turkish for indigo.

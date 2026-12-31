@@ -1,7 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <title>Civit: a round button, half light and half dark, in indigo</title>
-  <circle cx="64" cy="67" r="54" fill="#15173f"/>
-  <circle cx="64" cy="62" r="54" fill="#e3e6ff"/>
-  <path d="M102.200 23.800A54 54 0 0 1 25.800 100.200Z" fill="#343a9e"/>
-  <circle cx="64" cy="62" r="51" fill="none" stroke="#5a62d6" stroke-width="6"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <title>Civit: a tile in the manner of Iznik, with a white rosette, red tulips and turquoise leaves on cobalt</title>
+  <defs>
+    <linearGradient id="glaze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4fc4"/>
+      <stop offset="1" stop-color="#232c8a"/>
+    </linearGradient>
+    <path id="petal" d="M0-7C-6-11-10-19-7.500-25Q-4-29 0-25.500Q4-29 7.500-25C10-19 6-11 0-7Z"/>
+    <path id="vein" d="M0-12V-19"/>
+    <path id="leaf" d="M0-29C-10-37-9-50 0-63C9-50 10-37 0-29Z"/>
+    <path id="tulip" d="M0-30C-8-32-11-39-9-49L-4-43L0-51L4-43L9-49C11-39 8-32 0-30Z"/>
+  </defs>
+  <rect x="10" y="13" width="108" height="108" rx="20" fill="#141a55"/>
+  <rect x="10" y="9" width="108" height="108" rx="20" fill="url(#glaze)"/>
+  <g transform="translate(64 63)">
+    <g fill="#35c0c4">
+      <use xlink:href="#leaf" transform="rotate(45)"/>
+      <use xlink:href="#leaf" transform="rotate(135)"/>
+      <use xlink:href="#leaf" transform="rotate(225)"/>
+      <use xlink:href="#leaf" transform="rotate(315)"/>
+    </g>
+    <g fill="none" stroke="#e8fbfa" stroke-width="2" stroke-linecap="round">
+      <path d="M24-24L38-38M24 24L38 38M-24 24L-38 38M-24-24L-38-38"/>
+    </g>
+    <g fill="#e2452f" stroke="#fff" stroke-width="2" stroke-linejoin="round">
+      <use xlink:href="#tulip"/>
+      <use xlink:href="#tulip" transform="rotate(90)"/>
+      <use xlink:href="#tulip" transform="rotate(180)"/>
+      <use xlink:href="#tulip" transform="rotate(270)"/>
+    </g>
+    <g fill="#fff" stroke="#232c8a" stroke-width="1.500">
+      <use xlink:href="#petal"/>
+      <use xlink:href="#petal" transform="rotate(45)"/>
+      <use xlink:href="#petal" transform="rotate(90)"/>
+      <use xlink:href="#petal" transform="rotate(135)"/>
+      <use xlink:href="#petal" transform="rotate(180)"/>
+      <use xlink:href="#petal" transform="rotate(225)"/>
+      <use xlink:href="#petal" transform="rotate(270)"/>
+      <use xlink:href="#petal" transform="rotate(315)"/>
+    </g>
+    <g fill="none" stroke="#3a4fc4" stroke-width="2.500" stroke-linecap="round">
+      <use xlink:href="#vein"/>
+      <use xlink:href="#vein" transform="rotate(45)"/>
+      <use xlink:href="#vein" transform="rotate(90)"/>
+      <use xlink:href="#vein" transform="rotate(135)"/>
+      <use xlink:href="#vein" transform="rotate(180)"/>
+      <use xlink:href="#vein" transform="rotate(225)"/>
+      <use xlink:href="#vein" transform="rotate(270)"/>
+      <use xlink:href="#vein" transform="rotate(315)"/>
+    </g>
+    <circle r="7.500" fill="#e2452f" stroke="#fff" stroke-width="2"/>
+  </g>
 </svg>

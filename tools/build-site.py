@@ -65,14 +65,20 @@ def variables(theme):
     window = BREEZE_WINDOWS.get(theme["id"]) or (
         mix(background, "#000000", 0.15) if dark and background != "#000000" else mix(background, text, 0.06))
     both = [background, window]
+    band = mix(window, accent, 0.22)
+    on_accent = max("#ffffff", "#000000", key=lambda color: contrast(color, accent))
     return {
+        "band": band,
+        "band-ink": legible(text, [band], dark),
+        "brand": accent,
+        "on-brand": on_accent,
         "view": background,
         "window": window,
         "line": mix(window, text, 0.18),
         "text": legible(text, both, dark),
         "muted": legible(mix(text, background, 0.25), both, dark),
         "accent": accent,
-        "on-accent": max("#ffffff", "#000000", key=lambda color: contrast(color, accent)),
+        "on-accent": on_accent,
         "link": legible(accent, both, dark),
         "red": legible(theme["negative"], both, dark),
         "orange": legible(theme["neutral"], both, dark),
@@ -104,7 +110,8 @@ def main():
     colors = {theme["id"]: variables(theme) | {"dark": is_dark(theme)} for theme in themes}
 
     def css(name):
-        return " ".join(f"--{key}: {value};" for key, value in colors[name].items() if key != "dark")
+        # Those of the band are in the page, as long as no theme is chosen.
+        return " ".join(f"--{key}: {value};" for key, value in colors[name].items() if key != "dark" and not re.search("band|brand", key))
 
     values = {
         "VERSION": re.search(r"^  version: '(.*)',$", (TOP / "meson.build").read_text(), re.M).group(1),

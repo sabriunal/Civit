@@ -11,8 +11,9 @@
 <link rel="canonical" href="https://sabriunal.github.io/Civit/">
 <link rel="icon" href="icon.svg">
 <style>
-  :root { @LIGHT@ color-scheme: light; --mono: "Noto Sans Mono", "Hack", ui-monospace, monospace; }
-  @media (prefers-color-scheme: dark) { :root { @DARK@ color-scheme: dark; } }
+  /* Indigo, until a theme brings a band of its own */
+  :root { @LIGHT@ --band: #dadffb; --band-ink: #171b4d; --brand: #343a9e; --on-brand: #fff; color-scheme: light; --mono: "Noto Sans Mono", "Hack", ui-monospace, monospace; }
+  @media (prefers-color-scheme: dark) { :root { @DARK@ --band: #232a63; --band-ink: #e9ebff; --brand: #aab1ff; --on-brand: #14183f; color-scheme: dark; } }
   * { box-sizing: border-box; }
   html[lang="en"] [lang="tr"], html[lang="tr"] [lang="en"], [hidden] { display: none !important; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -22,41 +23,44 @@
   button { font: inherit; color: inherit; cursor: pointer; }
   :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
 
-  /* Stays in view, so that a theme can be left again from anywhere */
-  .bar { position: sticky; top: 0; z-index: 1; background: var(--window); border-bottom: 1px solid var(--line); }
-  .bar .wrap { display: flex; align-items: center; gap: 0.75rem 1.5rem; padding-top: 0.6rem; padding-bottom: 0.6rem; }
-  .bar a { text-decoration: none; color: inherit; }
-  .bar a:hover { text-decoration: underline; }
-  .now { color: var(--muted); margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .modes { display: flex; gap: 0.7rem; }
-  .modes button { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid var(--muted); padding: 0; background: linear-gradient(135deg, var(--one) 50%, var(--two) 50%); }
-  .modes button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--window), 0 0 0 4px var(--link); }
-  .language { background: none; border: 1px solid var(--line); border-radius: 5px; padding: 0.2rem 0.8rem; }
-
-  .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; align-items: center; padding-top: 4.5rem; padding-bottom: 4.5rem; }
-  h1 { font-size: clamp(3.25rem, 8vw, 5rem); line-height: 1; letter-spacing: -0.03em; margin: 0 0 1rem; }
-  .lead { font-size: clamp(1.15rem, 2.2vw, 1.35rem); line-height: 1.45; margin: 0 0 1.75rem; text-wrap: pretty; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .button { border: 1px solid var(--accent); border-radius: 6px; padding: 0.6rem 1.4rem; font-weight: 600; text-decoration: none; background: var(--accent); color: var(--on-accent); }
-  .button.second { background: none; border-color: var(--muted); color: var(--text); }
-  .facts { color: var(--muted); font-size: 0.95rem; margin: 1.2rem 0 0; }
+  .band { background: var(--band); color: var(--band-ink); padding-bottom: 12rem; }
+  .band a:not(.button), .band button { color: inherit; }
+  nav.wrap { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; justify-content: flex-end; align-items: center; padding-top: 1rem; padding-bottom: 1rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav button { background: none; border: 1px solid currentColor; border-radius: 5px; padding: 0.2rem 0.8rem; }
+  .intro { text-align: center; padding-top: 1.5rem; }
+  .intro img { display: block; width: 9.5rem; height: auto; margin: 0 auto 0.5rem; }
+  h1 { font-size: clamp(3rem, 7vw, 4.25rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+  .lead { font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.45; max-width: 36rem; margin: 0.75rem auto 1.75rem; text-wrap: balance; }
+  .lead strong { display: block; font-size: 1.15em; margin-bottom: 0.35rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+  .button { border: 1px solid var(--brand); border-radius: 6px; padding: 0.65rem 1.6rem; font-weight: 600; text-decoration: none; background: var(--brand); color: var(--on-brand); }
+  .button.second { background: none; border-color: currentColor; color: inherit; }
+  .button:hover { filter: brightness(1.12); }
+  .facts { font-size: 0.95rem; margin: 1.1rem 0 0; }
 
   /* A window that has the theme, too */
-  .window { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--view); box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / 0.22); display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); font-size: 0.9rem; }
-  .window .title { grid-column: 1 / -1; background: var(--window); border-bottom: 1px solid var(--line); padding: 0.45rem 1rem; text-align: center; }
+  .window { max-width: 54rem; margin: -9.5rem auto 4rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--view); box-shadow: 0 1.2rem 2.5rem rgb(0 0 0 / 0.3); display: grid; grid-template-columns: 13rem minmax(0, 1fr); }
+  .window .title { grid-column: 1 / -1; background: var(--window); border-bottom: 1px solid var(--line); padding: 0.45rem 1rem; text-align: center; font-size: 0.95rem; }
   .window ul { list-style: none; margin: 0; padding: 0.6rem; background: var(--window); border-right: 1px solid var(--line); }
   .window li { padding: 0.3rem 0.6rem; border-radius: 5px; white-space: nowrap; }
   .window li:first-child { background: var(--accent); color: var(--on-accent); }
 
   pre { margin: 0; font: 0.85rem/1.65 var(--mono); overflow-x: auto; tab-size: 4; }
-  .window pre { padding: 1rem; }
+  .window pre { padding: 1.25rem; font-size: 0.95rem; }
   .k { color: var(--link); } .s { color: var(--green); } .n { color: var(--orange); } .c { color: var(--muted); font-style: italic; }
 
-  section { scroll-margin-top: 3rem; padding: 4rem 0; border-top: 1px solid var(--line); }
+  section { padding: 4rem 0; border-top: 1px solid var(--line); }
   section.view { background: var(--view); }
   h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 0.6rem; }
   h3 { font-size: 1.05rem; margin: 2.25rem 0 0.9rem; }
   section p { max-width: 42rem; margin: 0; color: var(--muted); }
+
+  .choice { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; align-items: start; }
+  /* Keeps its place, so that the cards do not move when one is clicked */
+  .reset { background: none; border: 1px solid var(--muted); border-radius: 6px; padding: 0.4rem 1rem; }
+  .reset[disabled] { visibility: hidden; }
 
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1.25rem 1rem; }
   .card { background: none; border: 0; padding: 0; font-size: 0.875rem; line-height: 1.3; }
@@ -78,37 +82,33 @@
   footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; padding-top: 1.5rem; padding-bottom: 2rem; }
 
   @media (max-width: 52rem) {
-    .intro { grid-template-columns: minmax(0, 1fr); padding-top: 3rem; padding-bottom: 3rem; }
+    nav.wrap { justify-content: center; }
+    .band { padding-bottom: 8rem; }
+    .window { margin: -6rem 1.5rem 3rem; }
     .steps > div, dl { grid-template-columns: minmax(0, 1fr); }
     dl { gap: 0.1rem; } dd { margin-bottom: 1rem; }
     section { padding: 3rem 0; }
   }
   @media (max-width: 34rem) {
-    .bar .link { display: none; }
     .window { grid-template-columns: minmax(0, 1fr); } .window ul { display: none; }
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    body, .bar, section, .window, .window * { transition: background-color 0.25s, border-color 0.25s; }
+    body, .band, section, .window, .window * { transition: background-color 0.25s, border-color 0.25s; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 <script>
-  // The same as civit::Themes: the theme, and the last light and dark one, which the buttons bring back.
   const THEMES = @THEMES@;
   const stored = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const store = (key, value) => { try { localStorage.setItem(key, value); } catch { /* private window */ } };
-  const choice = { current: "system", light: "light", dark: "dark" };
-  for (const key in choice) {
-    const id = stored("civit-" + key);
-    if (Object.hasOwn(THEMES, id) && (key === "current" || THEMES[id].dark === (key === "dark"))) choice[key] = id;
-  }
+  let current = stored("civit-current"); // or none, to follow the system
   function paint() {
     const root = document.documentElement;
-    const theme = THEMES[choice.current];
-    for (const [key, value] of Object.entries(theme ?? THEMES.light)) {
+    const theme = Object.hasOwn(THEMES, current) ? THEMES[current] : null;
+    for (const key in THEMES.light) {
       if (key === "dark") continue;
-      if (theme) root.style.setProperty("--" + key, value);
+      if (theme) root.style.setProperty("--" + key, theme[key]);
       else root.style.removeProperty("--" + key);
     }
     root.style.colorScheme = theme ? (theme.dark ? "dark" : "light") : "";
@@ -122,35 +122,30 @@
 </script>
 </head>
 <body>
-<header class="bar">
-  <div class="wrap">
-    <span class="now" id="now" aria-live="polite"></span>
-    <a class="link" href="#use"><span lang="en">Use it</span><span lang="tr">Kullanım</span></a>
-    <a class="link" href="https://github.com/sabriunal/Civit">GitHub</a>
-    <div class="modes" id="modes" role="group" hidden>
-      <button type="button" data-mode="system"></button>
-      <button type="button" data-mode="light"></button>
-      <button type="button" data-mode="dark"></button>
+<header class="band">
+  <nav class="wrap">
+    <a href="#themes"><span lang="en">Themes</span><span lang="tr">Temalar</span></a>
+    <a href="#use"><span lang="en">Use it</span><span lang="tr">Kullanım</span></a>
+    <a href="https://github.com/sabriunal/Civit">GitHub</a>
+    <button id="language" type="button" hidden></button>
+  </nav>
+  <div class="intro wrap">
+    <img src="icon.svg" width="152" height="152" alt="">
+    <h1><span lang="en">Civit</span><span lang="tr">Çivit</span></h1>
+    <p class="lead" lang="en"><strong>Color themes for Qt and Kirigami</strong> For applications made with Qt&nbsp;6. They color the whole window, not only the text in it.</p>
+    <p class="lead" lang="tr"><strong>Qt ve Kirigami için renk temaları</strong> Qt&nbsp;6 ile yazılan uygulamalar için. Yalnızca içindeki metni değil, bütün pencereyi renklendirir.</p>
+    <div class="actions">
+      <a class="button" href="#themes"><span lang="en">Try the themes</span><span lang="tr">Temaları dene</span></a>
+      <a class="button second" href="https://github.com/sabriunal/Civit"><span lang="en">Source code</span><span lang="tr">Kaynak kod</span></a>
     </div>
-    <button class="language" id="language" type="button" hidden></button>
+    <p class="facts"><span lang="en">Version</span><span lang="tr">Sürüm</span> <a href="https://github.com/sabriunal/Civit/releases/tag/@VERSION@">@VERSION@</a> · <span lang="en">Free software</span><span lang="tr">Özgür yazılım</span></p>
   </div>
 </header>
 
 <main>
-  <div class="intro wrap">
-    <div>
-      <h1><span lang="en">Civit</span><span lang="tr">Çivit</span></h1>
-      <p class="lead" lang="en">Color themes for applications made with Qt&nbsp;6 and Kirigami. They color the whole window, not only the text in it.</p>
-      <p class="lead" lang="tr">Qt&nbsp;6 ve Kirigami uygulamaları için renk temaları. Yalnızca içindeki metni değil, bütün pencereyi renklendirir.</p>
-      <div class="actions">
-        <a class="button" href="#themes"><span lang="en">Try the themes</span><span lang="tr">Temaları dene</span></a>
-        <a class="button second" href="https://github.com/sabriunal/Civit"><span lang="en">Source code</span><span lang="tr">Kaynak kod</span></a>
-      </div>
-      <p class="facts"><span lang="en">Version</span><span lang="tr">Sürüm</span> <a href="https://github.com/sabriunal/Civit/releases/tag/@VERSION@">@VERSION@</a> · GPL-2.0-or-later</p>
-    </div>
-    <div class="window" aria-hidden="true">
-      <div class="title">notes.cpp</div>
-      <ul><li>notes.cpp</li><li>notes.h</li><li>meson.build</li></ul>
+  <div class="window" aria-hidden="true">
+    <div class="title">notes.cpp</div>
+    <ul><li>notes.cpp</li><li>notes.h</li><li>meson.build</li></ul>
 <pre><span class="c">// Saves the note</span>
 <span class="k">bool</span> Note::save() <span class="k">const</span>
 {
@@ -161,14 +156,18 @@
     file.write(text, <span class="n">4096</span>);
     <span class="k">return true</span>;
 }</pre>
-    </div>
   </div>
 
   <section id="themes" class="view">
     <div class="wrap">
-      <h2 lang="en">Pick one, and this page wears it</h2><h2 lang="tr">Birini seç, bu sayfa ona bürünsün</h2>
-      <p lang="en">Breeze and @COUNT@ themes known from editors. The three round buttons above work as in the menu of an application: they follow the system, or bring back the light or dark theme you chose last.</p>
-      <p lang="tr">Breeze ve düzenleyicilerden bilinen @COUNT@ tema. Yukarıdaki üç yuvarlak düğme, uygulamaların menüsündeki gibi çalışır: sisteme uyar ya da son seçtiğin açık veya koyu temayı geri getirir.</p>
+      <div class="choice">
+        <div>
+          <h2 lang="en">Pick one, and this page wears it</h2><h2 lang="tr">Birini seç, bu sayfa ona bürünsün</h2>
+          <p lang="en">Breeze and @COUNT@ themes known from editors.</p>
+          <p lang="tr">Breeze ve düzenleyicilerden bilinen @COUNT@ tema.</p>
+        </div>
+        <button class="reset" id="reset" type="button" disabled><span lang="en">Back to indigo</span><span lang="tr">Çivit rengine dön</span></button>
+      </div>
       <h3><span lang="en">Dark</span><span lang="tr">Koyu</span></h3>
       <div class="cards">
 @DARK_CARDS@
@@ -233,48 +232,29 @@ git -C subprojects/civit checkout @VERSION@</pre>
 
 <script>
   const TEXTS = {
-    en: { title: "Civit", other: "Türkçe", system: "Follow the system", light: "Light", dark: "Dark", modes: "Colors" },
-    tr: { title: "Çivit", other: "English", system: "Sisteme uy", light: "Açık", dark: "Koyu", modes: "Renkler" },
+    en: { title: "Civit", other: "Türkçe" },
+    tr: { title: "Çivit", other: "English" },
   };
-  const now = document.getElementById("now");
-  const modes = document.getElementById("modes");
+  const reset = document.getElementById("reset");
   const switcher = document.getElementById("language");
   const cards = document.querySelectorAll(".card");
 
   function show() {
     const texts = TEXTS[language];
-    const theme = THEMES[choice.current];
-    const mode = theme ? (theme.dark ? "dark" : "light") : "system";
     document.documentElement.lang = language;
     document.title = texts.title;
     switcher.textContent = texts.other;
-    modes.setAttribute("aria-label", texts.modes);
-    for (const button of modes.children) {
-      const own = button.dataset.mode;
-      button.title = texts[own];
-      button.setAttribute("aria-label", texts[own]);
-      button.setAttribute("aria-pressed", own === mode);
-      button.style.setProperty("--one", THEMES[own === "system" ? "light" : choice[own]].view);
-      button.style.setProperty("--two", THEMES[own === "system" ? "dark" : choice[own]].view);
-    }
-    now.textContent = texts.system;
-    for (const card of cards) {
-      const chosen = card.dataset.theme === choice.current;
-      card.setAttribute("aria-pressed", chosen);
-      if (chosen) now.textContent = card.textContent;
-    }
+    reset.disabled = !Object.hasOwn(THEMES, current);
+    for (const card of cards) card.setAttribute("aria-pressed", card.dataset.theme === current);
   }
   function choose(id) {
-    choice.current = id;
-    if (THEMES[id]) choice[THEMES[id].dark ? "dark" : "light"] = id;
-    for (const key in choice) store("civit-" + key, choice[key]);
+    current = id;
+    store("civit-current", id);
     paint();
     show();
   }
   for (const card of cards) card.addEventListener("click", () => choose(card.dataset.theme));
-  for (const button of modes.children) {
-    button.addEventListener("click", () => choose(choice[button.dataset.mode] ?? "system"));
-  }
+  reset.addEventListener("click", () => choose("system"));
   switcher.addEventListener("click", () => {
     language = language === "tr" ? "en" : "tr";
     store("civit-language", language);
@@ -282,7 +262,7 @@ git -C subprojects/civit checkout @VERSION@</pre>
     if (location.search) history.replaceState(null, "", location.pathname + location.hash);
     show();
   });
-  modes.hidden = switcher.hidden = false;
+  switcher.hidden = false;
   show();
 </script>
 </body>
