@@ -203,8 +203,8 @@ git -C subprojects/civit checkout @VERSION@</pre>
 <span class="k">ThemeAction</span> { themes: backend.colorThemes }</pre>
         </div>
       </div>
-      <p style="margin-top: 1.75rem" lang="en">The <a href="https://github.com/sabriunal/Civit#using-it">README</a> has the C++ side and the cards for the settings.</p>
-      <p style="margin-top: 1.75rem" lang="tr">C++ tarafı ve ayarlardaki kartlar <a href="https://github.com/sabriunal/Civit#using-it">README</a> dosyasında (İngilizce).</p>
+      <p style="margin-top: 1.75rem" lang="en">The <a href="https://github.com/sabriunal/Civit/blob/master/HOWTO.md">HOWTO</a> has the C++ side and the cards for the settings.</p>
+      <p style="margin-top: 1.75rem" lang="tr">C++ tarafı ve ayarlardaki kartlar <a href="https://github.com/sabriunal/Civit/blob/master/HOWTO.md">HOWTO</a> dosyasında (İngilizce).</p>
     </div>
   </section>
 
