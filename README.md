@@ -81,6 +81,9 @@ meson test -C _build
 - After a change of the strings, run `meson compile -C _build civit-pot civit-update-po` and translate them.
 - To take a change over, commit it here, then in the application:
   `git -C subprojects/civit pull && git add subprojects/civit`. Push Civit before the application.
+- The [web page](https://sabriunal.github.io/Civit/) is `site/index.html.in`, in English and in Turkish side
+  by side. `tools/build-site.py` puts the themes of `src/schemes.cpp` and the version into it and writes it to
+  `_site/`; `.github/workflows/pages.yml` publishes it after a push to `master`.
 - What the applications notice goes into `CHANGELOG.md`, under `## Unreleased`.
 - A release has its version in `meson.build` and its date in `CHANGELOG.md`, and a signed tag that is the
   version alone: `git tag -s 0.1.0 -m "Civit 0.1.0"`.

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Civit: a round button, half light and half dark, in indigo</title>
+  <circle cx="64" cy="67" r="54" fill="#15173f"/>
+  <circle cx="64" cy="62" r="54" fill="#e3e6ff"/>
+  <path d="M102.200 23.800A54 54 0 0 1 25.800 100.200Z" fill="#343a9e"/>
+  <circle cx="64" cy="62" r="51" fill="none" stroke="#5a62d6" stroke-width="6"/>
+</svg>
