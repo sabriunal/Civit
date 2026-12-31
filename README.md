@@ -3,7 +3,7 @@
 Color themes for applications made with Qt 6 and Kirigami: Breeze, light and dark, and 28 themes
 known from editors, such as Dracula, Nord, Catppuccin and Solarized. They color the whole window.
 Civit (Turkish: Çivit, the blue of indigo) is used by [Civi](https://github.com/sabriunal/Civi),
-[Caki](https://github.com/sabriunal/Caki) and [Sancar](https://github.com/sabriunal/sancar).
+[Caki](https://github.com/sabriunal/Caki) and [Sancar](https://github.com/sabriunal/Sancar).
 
 It is a static library that is built with the application, as a subproject of Meson. It has
 
