@@ -1,0 +1,2 @@
+# Leaks of the libraries, not of Civit: what fontconfig keeps of its configuration
+leak:libfontconfig.so

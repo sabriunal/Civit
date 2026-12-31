@@ -1,0 +1,4 @@
+module io.github.sabriunal.civit
+ThemeAction 1.0 ThemeAction.qml
+ThemeCard 1.0 ThemeCard.qml
+ThemeGrid 1.0 ThemeGrid.qml

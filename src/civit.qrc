@@ -1,0 +1,10 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+  <!-- Qt looks for QML modules in /qt/qml. -->
+  <qresource prefix="/qt/qml/io/github/sabriunal/civit">
+    <file alias="qmldir">qml/qmldir</file>
+    <file alias="ThemeAction.qml">qml/ThemeAction.qml</file>
+    <file alias="ThemeCard.qml">qml/ThemeCard.qml</file>
+    <file alias="ThemeGrid.qml">qml/ThemeGrid.qml</file>
+  </qresource>
+</RCC>

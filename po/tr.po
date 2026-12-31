@@ -1,0 +1,32 @@
+# Turkish translation of Civit.
+# Copyright (C) 2026 Sabri Ünal
+# This file is distributed under the same license as the civit package.
+msgid ""
+msgstr ""
+"Project-Id-Version: civit\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 11:56+0300\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/themes.cpp:117
+msgid "Follow System"
+msgstr "Sistemi İzle"
+
+#: src/themes.cpp:118
+msgid "Light"
+msgstr "Açık"
+
+#: src/themes.cpp:119
+msgid "Dark"
+msgstr "Koyu"
+
+#: src/themes.cpp:150
+msgid "Dark Themes"
+msgstr "Koyu Temalar"
+
+#: src/themes.cpp:150
+msgid "Light Themes"
+msgstr "Açık Temalar"
