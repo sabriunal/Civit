@@ -76,6 +76,12 @@ bool Themes::isDark(const QString &id)
     return theme ? civit::isDark(*theme) : id == "dark"_L1;
 }
 
+QString Themes::name(const QString &id)
+{
+    const Theme *theme = findTheme(id);
+    return theme ? theme->name : id == "dark"_L1 ? u"Breeze Dark"_s : id == "light"_L1 ? u"Breeze Light"_s : QString();
+}
+
 QStringList Themes::ids()
 {
     QStringList ids{u"dark"_s, u"light"_s};
@@ -104,8 +110,7 @@ void Themes::setMode(const QString &mode)
 
 QString Themes::syntaxTheme() const
 {
-    const Theme *theme = findTheme(current());
-    return theme ? theme->name : QString();
+    return findTheme(current()) ? name(current()) : QString();
 }
 
 QVariantList Themes::modes() const
@@ -135,17 +140,17 @@ QVariantList Themes::groups() const
     if (!isAvailable()) {
         return {};
     }
-    const auto choice = [](const QString &id, const QString &name) {
-        return QVariantMap{{u"value"_s, id}, {u"text"_s, name}, {u"preview"_s, preview(id)}};
+    const auto choice = [](const QString &id) {
+        const QString text = name(id);
+        return QVariantMap{{u"value"_s, id}, {u"text"_s, text.first(1).toUpper() + text.sliced(1)}, {u"preview"_s, preview(id)}};
     };
     const auto group = [](const QString &title, const QVariantList &themes) {
         return QVariantMap{{u"title"_s, title}, {u"themes"_s, themes}};
     };
-    QVariantList dark{choice(u"dark"_s, u"Breeze Dark"_s)};
-    QVariantList light{choice(u"light"_s, u"Breeze Light"_s)};
-    for (const Theme &theme : allThemes()) {
-        const QString name = theme.name.first(1).toUpper() + theme.name.sliced(1);
-        (civit::isDark(theme) ? dark : light).append(choice(theme.id, name));
+    QVariantList dark;
+    QVariantList light;
+    for (const QString &id : ids()) {
+        (isDark(id) ? dark : light).append(choice(id));
     }
     return {group(_("Dark Themes"), dark), group(_("Light Themes"), light)};
 }

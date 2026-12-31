@@ -58,7 +58,9 @@ public:
     static bool exists(const QString &id);
     /// Whether the theme, which exists, has a dark background
     static bool isDark(const QString &id);
-    /// All themes, without "system"
+    /// As KSyntaxHighlighting calls it, also for those of Breeze
+    static QString name(const QString &id);
+    /// All themes, without "system"; those of Breeze are the first
     static QStringList ids();
 
     QString current() const { return m_choice.current; }

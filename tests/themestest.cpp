@@ -16,6 +16,10 @@
 #include <QTemporaryDir>
 #include <QTest>
 
+#include <algorithm>
+#include <cmath>
+#include <memory>
+
 using namespace Qt::StringLiterals;
 using civit::Themes;
 
@@ -78,6 +82,35 @@ private Q_SLOTS:
         QCOMPARE(themes.syntaxTheme(), QString());
     }
 
+    void themesAreReadable()
+    {
+        const auto luminance = [](const QColor &color) {
+            const auto part = [](double c) {
+                return c <= 0.04045 ? c / 12.92 : std::pow((c + 0.055) / 1.055, 2.4);
+            };
+            return 0.2126 * part(color.redF()) + 0.7152 * part(color.greenF()) + 0.0722 * part(color.blueF());
+        };
+        const auto contrast = [&](const QColor &a, const QColor &b) {
+            const auto [low, high] = std::minmax({luminance(a), luminance(b)});
+            return (high + 0.05) / (low + 0.05);
+        };
+        const std::pair<QPalette::ColorRole, QPalette::ColorRole> roles[] = {
+            {QPalette::WindowText, QPalette::Window},
+            {QPalette::Text, QPalette::Base},
+            {QPalette::ButtonText, QPalette::Button},
+            {QPalette::HighlightedText, QPalette::Highlight},
+            {QPalette::ToolTipText, QPalette::ToolTipBase},
+        };
+        Themes themes;
+        for (const QString &id : Themes::ids().sliced(2)) { // The colors of Breeze are not ours.
+            themes.setCurrent(id);
+            const QPalette palette = QApplication::palette();
+            for (const auto &[text, background] : roles) {
+                QVERIFY2(contrast(palette.color(text), palette.color(background)) >= 3, qPrintable(id));
+            }
+        }
+    }
+
     void groupsHaveAllThemes()
     {
         const Themes themes;
@@ -96,6 +129,8 @@ private Q_SLOTS:
         all.sort();
         ids.sort();
         QCOMPARE(ids, all);
+        QCOMPARE(groups[0].toMap()[u"themes"_s].toList().first().toMap()[u"text"_s].toString(), u"Breeze Dark"_s);
+        QCOMPARE(Themes::name(u"gruvbox-dark"_s), u"gruvbox Dark"_s);
     }
 
     void modesBringBackTheLastOnes()
